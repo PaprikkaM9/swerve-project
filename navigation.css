@@ -1,0 +1,77 @@
+:root {
+  --nav-top: clamp(.125rem, .42vw, .375rem);
+  --nav-side: clamp(.65rem, 2vw, 1.7rem);
+  scroll-padding-block-start: calc(var(--nav-top) + 3.5rem);
+}
+
+.swerve-nav {
+  position: fixed;
+  inset-block-start: var(--nav-top);
+  inset-inline-end: var(--nav-side);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: clamp(.05rem, .6vw, .55rem);
+  padding-inline: .35rem;
+  --nav-ink: #fff8ec;
+  --nav-accent: #ffd4a2;
+  --nav-shadow: 0 1px 2px #101318, 0 1px 8px #101318bf;
+  border-radius: .4rem;
+}
+
+.swerve-nav--on-paper {
+  --nav-ink: #3b3c34;
+  --nav-accent: #974d2a;
+  --nav-shadow: none;
+  background: #faf8f3e8;
+  backdrop-filter: blur(8px);
+}
+
+.swerve-nav a {
+  display: grid;
+  place-items: center;
+  min-block-size: 44px;
+  padding-inline: clamp(.52rem, .77vw, .75rem);
+  border-radius: .35rem;
+  color: var(--nav-ink);
+  text-shadow: var(--nav-shadow);
+  font: italic 700 clamp(1rem, 1.26vw, 1.14rem) / 1 "Swerve Title", Georgia, serif;
+  text-decoration: none;
+}
+
+.swerve-nav a:hover,
+.swerve-nav a:focus-visible {
+  color: var(--nav-accent);
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+
+.swerve-nav a:focus-visible {
+  outline: 2px solid var(--nav-accent);
+  outline-offset: -2px;
+}
+
+@media (max-width: 640px) {
+  .swerve-hero {
+    min-block-size: clamp(20.5rem, 88vw, 24rem);
+    padding-block-start: 3.5rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .swerve-nav { gap: 0; }
+  .swerve-nav a {
+    padding-inline: .4rem;
+    font-size: .95rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .swerve-hero { min-block-size: 23rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root { scroll-behavior: smooth; }
+  .swerve-nav { transition: background-color 160ms ease; }
+  .swerve-nav a { transition: color 160ms ease, text-shadow 160ms ease; }
+}

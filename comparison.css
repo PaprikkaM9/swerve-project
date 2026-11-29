@@ -1,0 +1,306 @@
+@font-face {
+  font-family: "Swerve Caveat";
+  src: url("./assets/Caveat-650.ttf") format("truetype");
+  font-weight: 650;
+  font-display: swap;
+}
+
+.swerve-compare-preview {
+  margin: 0;
+  background: #faf8f3;
+}
+
+#visualizations {
+  border-top: 1px solid #dbd7cc;
+}
+
+.swerve-compare {
+  --compare-ink: #2c2924;
+  --compare-muted: #66594f;
+  --compare-accent: #974d2a;
+  --compare-line: #e8e0d3;
+  --compare-card: #fffdfa;
+  --compare-hand: "Swerve Caveat", "Segoe Print", cursive;
+  box-sizing: content-box;
+  max-width: 1136px;
+  margin-inline: auto;
+  padding: clamp(30px, 4vw, 48px) clamp(22px, 5vw, 66px) clamp(24px, 3.2vw, 38px);
+  color: var(--compare-ink);
+  font: 650 20px/1.2 var(--compare-hand);
+}
+
+.swerve-compare * {
+  box-sizing: border-box;
+}
+
+.swerve-compare [hidden] {
+  display: none;
+}
+
+.swerve-compare h2 {
+  margin: 0 0 clamp(15px, 2.4vw, 24px);
+  font: 650 clamp(39px, 4.6vw, 58px)/1.02 var(--compare-hand);
+  text-align: center;
+}
+
+.swerve-compare__gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 2.3vw, 28px);
+}
+
+.swerve-compare__case {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #e5dbcc;
+  border-radius: 17px;
+  background: var(--compare-card);
+  box-shadow: 0 7px 20px rgb(73 53 30 / 7%);
+}
+
+.swerve-compare__case h3 {
+  margin: 0;
+  padding: 13px 8px 15px;
+  font: 650 clamp(22px, 2.35vw, 32px)/1.02 var(--compare-hand);
+  text-align: center;
+}
+
+.swerve-compare__media {
+  position: relative;
+  overflow: hidden;
+  background: #202727;
+}
+
+.swerve-compare__media video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 832 / 960;
+}
+
+.swerve-compare__media::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  inset-inline: 0;
+  height: 1px;
+  background: #faf8f3;
+  pointer-events: none;
+}
+
+.swerve-compare__method {
+  position: absolute;
+  z-index: 1;
+  left: 12px;
+  padding: 3px 10px 4px;
+  border: 1px solid #ffffff47;
+  border-radius: 5px;
+  color: #fffdf7;
+  font-size: 19px;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.swerve-compare__method--wait {
+  top: 11px;
+  background: #212a2fec;
+}
+
+.swerve-compare__method--swerve {
+  top: calc(50% + 11px);
+  background: #874225f5;
+}
+
+.swerve-compare__transport {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) 57px;
+  gap: 11px;
+  align-items: end;
+  min-height: 60px;
+  padding: 10px 14px 3px;
+}
+
+.swerve-compare__play,
+.swerve-compare__press {
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+.swerve-compare__play {
+  display: grid;
+  place-items: center;
+  height: 38px;
+  margin-bottom: 5px;
+  border-radius: 50%;
+  background: var(--compare-accent);
+  color: #fffdf7;
+}
+
+.swerve-compare__play:hover {
+  background: #783b21;
+}
+
+.swerve-compare__play-icon {
+  width: 15px;
+  height: 15px;
+  margin-left: 2px;
+  background: currentColor;
+  clip-path: polygon(5% 0, 95% 50%, 5% 100%);
+}
+
+.swerve-compare__play[data-playing="true"] .swerve-compare__play-icon {
+  margin-left: 0;
+  background: linear-gradient(to right, currentColor 0 36%, transparent 36% 64%, currentColor 64% 100%);
+  clip-path: none;
+}
+
+.swerve-compare__timeline {
+  --press-position: 43.64%;
+  --progress: 0%;
+  position: relative;
+  height: 48px;
+}
+
+.swerve-compare__rail {
+  position: absolute;
+  inset: 0 7px;
+  pointer-events: none;
+}
+
+.swerve-compare__track {
+  position: absolute;
+  inset: auto 0 13px;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--compare-accent) var(--progress), #e8e0d3 var(--progress));
+}
+
+.swerve-compare__rail::after {
+  content: "";
+  position: absolute;
+  bottom: 11px;
+  left: var(--press-position);
+  width: 2px;
+  height: 9px;
+  border-radius: 1px;
+  background: #713b26;
+  transform: translateX(-50%);
+}
+
+.swerve-compare__timeline input {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  width: 100%;
+  height: 30px;
+  margin: 0;
+  border: 0;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.swerve-compare__timeline input::-webkit-slider-runnable-track {
+  height: 14px;
+  background: transparent;
+}
+
+.swerve-compare__timeline input::-moz-range-track {
+  height: 14px;
+  background: transparent;
+}
+
+.swerve-compare__timeline input::-webkit-slider-thumb {
+  width: 14px;
+  height: 14px;
+  appearance: none;
+  border: 2px solid var(--compare-card);
+  border-radius: 50%;
+  background: var(--compare-accent);
+  box-shadow: 0 0 0 1px var(--compare-accent);
+}
+
+.swerve-compare__timeline input::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--compare-card);
+  border-radius: 50%;
+  background: var(--compare-accent);
+  box-shadow: 0 0 0 1px var(--compare-accent);
+}
+
+.swerve-compare__press {
+  position: absolute;
+  top: 0;
+  left: var(--press-position);
+  z-index: 2;
+  min-height: 23px;
+  padding: 1px 6px 2px;
+  border-radius: 4px;
+  transform: translateX(-50%);
+  background: transparent;
+  color: #824322;
+  font-size: 18px;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: auto;
+}
+
+.swerve-compare__press:hover,
+.swerve-compare__case[data-phase="after"] .swerve-compare__press {
+  background: #f3e5d7;
+}
+
+.swerve-compare__clock {
+  align-self: end;
+  margin-bottom: 6px;
+  color: var(--compare-muted);
+  font-size: 20px;
+  line-height: 1;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.swerve-compare__action {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .55em;
+  margin: 4px 14px 0;
+  padding: 9px 0 15px;
+  border-top: 1px solid var(--compare-line);
+  color: var(--compare-muted);
+  font-size: clamp(21px, 2.2vw, 26px);
+  line-height: 1;
+  text-align: center;
+}
+
+.swerve-compare__action strong {
+  color: var(--compare-accent);
+  font-weight: inherit;
+}
+
+.swerve-compare__error {
+  margin: 8px 14px;
+}
+
+.swerve-compare__error a {
+  color: var(--compare-accent);
+}
+
+.swerve-compare :is(button, input, a):focus-visible {
+  outline: 2px solid var(--compare-accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 860px) {
+  .swerve-compare__gallery {
+    max-width: 460px;
+    grid-template-columns: minmax(0, 1fr);
+    margin-inline: auto;
+    gap: 26px;
+  }
+}

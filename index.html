@@ -3,10 +3,505 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Swerve Project</title>
+  <meta name="theme-color" content="#151a20">
+  <title>Swerve, Don’t Wait</title>
+  <link rel="stylesheet" href="./hero.css">
+  <link rel="stylesheet" href="./navigation.css">
+  <script src="./navigation.js" defer></script>
+  <link rel="stylesheet" href="./sections.css">
+  <script src="./hero.js" defer></script>
+  <script src="./sections.js" defer></script>
+  <link rel="stylesheet" href="./method.css">
+  <link rel="stylesheet" href="./results.css">
+  <link rel="stylesheet" href="./citation.css">
+  <script src="./citation.js" defer></script>
+  <link rel="stylesheet" href="./comparison.css">
+  <link rel="stylesheet" href="./demos.css">
+  <script src="./comparison.js" defer></script>
+  <script src="./demo-playback.js" defer></script>
 </head>
-<body>
-  <h1>Swerve</h1>
-  <p>Project page under construction.</p>
+<body class="sections-preview">
+  <nav class="swerve-nav" aria-label="Page navigation">
+    <a href="#abstract">Abstract</a>
+    <a href="#method">Method</a>
+    <a href="#visualizations">Demos</a>
+    <a href="#citation">Citations</a>
+  </nav>
+  <main>
+    <header class="swerve-hero" aria-labelledby="swerve-title">
+      <video class="swerve-hero__film" id="swerve-hero-film" aria-hidden="true"
+             muted loop playsinline preload="none" tabindex="-1"
+             poster="./assets/swerve-hero-poster.jpg" data-src="./assets/swerve-hero.mp4">
+      </video>
+      <div class="swerve-hero__veil" aria-hidden="true"></div>
+      <div class="swerve-hero__title">
+        <h1 id="swerve-title">Swerve, Don’t Wait</h1>
+        <p class="swerve-hero__subtitle">In-Flight Action Response for Interactive World Models</p>
+
+        <section class="swerve-byline" aria-label="Authors and affiliations">
+          <ul class="swerve-byline__authors" aria-label="Authors">
+            <li>Moxu Duan<sup><span class="affiliation-1">1</span></sup></li>
+            <li>Mengfei Gu<sup><span class="affiliation-1">1</span></sup></li>
+            <li>Jingwen Fu<sup><span class="affiliation-2">2</span><span class="corresponding">,†</span></sup></li>
+            <li>Yuwang Wang<sup><span class="affiliation-3">3</span><span class="corresponding">,†</span></sup></li>
+          </ul>
+          <ul class="swerve-byline__affiliations" aria-label="Affiliations">
+            <li><sup class="affiliation-1">1</sup>Beijing Jiaotong University</li>
+            <li><sup class="affiliation-2">2</sup>Zhongguancun Academy</li>
+            <li><sup class="affiliation-3">3</sup>Tsinghua University</li>
+          </ul>
+          <p class="swerve-byline__note">† Corresponding authors</p>
+        </section>
+      </div>
+      <div class="swerve-hero__keys" aria-hidden="true">
+        <div class="swerve-hero__keyset swerve-hero__keyset--movement">
+          <kbd class="swerve-hero__key--top" data-key="w" data-active>W</kbd>
+          <kbd data-key="a">A</kbd>
+          <kbd data-key="s">S</kbd>
+          <kbd data-key="d">D</kbd>
+        </div>
+        <div class="swerve-hero__keyset swerve-hero__keyset--look">
+          <kbd class="swerve-hero__key--top" data-key="up"><span class="swerve-hero__arrow"></span></kbd>
+          <kbd data-key="left"><span class="swerve-hero__arrow"></span></kbd>
+          <kbd data-key="down"><span class="swerve-hero__arrow"></span></kbd>
+          <kbd data-key="right"><span class="swerve-hero__arrow"></span></kbd>
+        </div>
+      </div>
+      <button type="button" class="swerve-hero__toggle" aria-controls="swerve-hero-film" hidden>
+        <span class="swerve-hero__icon" aria-hidden="true"></span>
+        <span class="swerve-hero__label">Play background</span>
+      </button>
+    </header>
+
+    <div class="swerve-sections">
+      <section id="abstract" class="swerve-abstract" aria-labelledby="swerve-abstract-title">
+        <h2 id="swerve-abstract-title">Abstract</h2>
+        <div class="swerve-abstract__text">
+          <p>Interactive video world models generate video chunk by chunk, causing a critical latency bottleneck: By default, actions arriving mid-generation (in-flight actions) are delayed until the next chunk. Even with smooth playback, a delay between a key press and the on-screen response can make the world feel sluggish and hard to control. We propose <strong>Swerve</strong>, a training-free, plug-and-play denoising-state editor that applies new actions within the chunk being generated. It rewrites the first denoising step, reuses part of the completed refinement, and reallocates the remaining evaluations within the original compute budget. Evaluated on HY-WorldPlay and minWM, Swerve achieves <strong>2.61×</strong> and <strong>1.87×</strong> first-response speedups while maintaining visual quality.</p>
+        </div>
+      </section>
+
+      <section class="swerve-intro" aria-labelledby="swerve-intro-title">
+        <div class="swerve-intro__film">
+          <h2 id="swerve-intro-title">Introduction Video</h2>
+          <div class="swerve-intro__player">
+            <video controls playsinline preload="none"
+                   id="swerve-intro-video" width="1600" height="960"
+                   aria-label="Swerve introduction video"
+                   poster="./assets/introduction-poster.jpg">
+              <source src="./assets/swerve-introduction.mp4" type="video/mp4">
+              <a href="./assets/swerve-introduction.mp4">Download the introduction video</a>
+            </video>
+            <button class="swerve-intro__play" type="button" hidden
+                    aria-label="Play the Swerve introduction" aria-controls="swerve-intro-video">
+              <span class="swerve-intro__play-icon" aria-hidden="true"></span>
+              <span>Watch introduction</span>
+              <span class="swerve-intro__duration" aria-hidden="true">2:00</span>
+            </button>
+            <p class="swerve-intro__media-error" hidden role="status">
+              <a href="./assets/swerve-introduction.mp4">Open the introduction video</a>
+            </p>
+          </div>
+        </div>
+
+        <dl class="swerve-feature-rail swerve-feature-rail--left" aria-label="Swerve interaction features">
+          <div>
+            <dt>In-flight response</dt>
+            <dd>Respond sooner by applying new actions within the chunk being generated.</dd>
+          </div>
+          <div>
+            <dt>Frame-accurate control</dt>
+            <dd>Extend chunk-wise action control to support sub-chunk interactions.</dd>
+          </div>
+        </dl>
+
+        <dl class="swerve-feature-rail swerve-feature-rail--right" aria-label="Swerve integration features">
+          <div>
+            <dt>Training-free</dt>
+            <dd>Swerve directly accelerates action response in existing interactive video world models.</dd>
+          </div>
+          <div>
+            <dt>Works with accelerators</dt>
+            <dd>Pair Swerve with generation accelerators to both increase throughput and reduce response latency.</dd>
+          </div>
+        </dl>
+      </section>
+    </div>
+
+    <section id="method" class="swerve-method" aria-labelledby="swerve-method-title">
+      <div class="swerve-method__inner">
+        <h2 id="swerve-method-title">Method</h2>
+
+        <figure>
+          <a class="swerve-method__figure-link" href="./assets/swerve-method-overview.png"
+             target="_blank" rel="noopener" aria-label="Open the Swerve method figure at full resolution">
+            <img src="./assets/swerve-method-overview.png" width="1959" height="784" loading="lazy"
+                 alt="Swerve overview showing the Rewrite, Retain, and Reallocate operations and their denoising timeline.">
+          </a>
+          <figcaption>Overview of our proposed <strong>Swerve framework</strong>. <span class="swerve-method__step-name">(a) <strong>Rewrite</strong></span> recomputes the first evaluation under the new action from the same initial noise and history. <span class="swerve-method__step-name">(b) <strong>Retain</strong></span> adds a fraction λ of the old refinement to the rewritten prediction to form the anchor. <span class="swerve-method__step-name">(c) <strong>Reallocate</strong></span> reassigns the evaluation after the arrival to the rewrite and resumes sampling from the anchor.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div id="visualizations">
+      <section class="swerve-compare" aria-labelledby="swerve-compare-title">
+        <h2 id="swerve-compare-title">Single Action Switch</h2>
+        <div class="swerve-compare__gallery">
+        <article class="swerve-compare__case" aria-labelledby="coastal-lighthouse-title" data-fps="24" data-frames="56" data-press-frame="24">
+          <h3 id="coastal-lighthouse-title">Coastal lighthouse</h3>
+          <div class="swerve-compare__media">
+            <video controls muted loop playsinline preload="none" width="832" height="960"
+                   aria-label="Coastal lighthouse. Wait on top, Swerve (Ours) below."
+                   poster="./assets/coastal-lighthouse.jpg">
+              <source src="./assets/coastal-lighthouse.mp4" type="video/mp4">
+            </video>
+            <span class="swerve-compare__method swerve-compare__method--wait" aria-hidden="true">Wait</span>
+            <span class="swerve-compare__method swerve-compare__method--swerve" aria-hidden="true">Swerve (Ours)</span>
+          </div>
+          <div class="swerve-compare__transport" hidden>
+            <button type="button" class="swerve-compare__play" aria-label="Play Coastal lighthouse"><span class="swerve-compare__play-icon" aria-hidden="true"></span></button>
+            <div class="swerve-compare__timeline">
+              <div class="swerve-compare__rail">
+                <span class="swerve-compare__track" aria-hidden="true"></span>
+                <button type="button" class="swerve-compare__press" aria-label="Jump to key press in Coastal lighthouse">Key press</button>
+              </div>
+              <input type="range" min="0" max="55" value="0" step="1" aria-label="Video frame for Coastal lighthouse">
+            </div>
+            <span class="swerve-compare__clock" aria-hidden="true">−1.00 s</span>
+          </div>
+          <p class="swerve-compare__error" role="status" hidden><a href="./assets/coastal-lighthouse.mp4">Open the comparison video</a></p>
+          <p class="swerve-compare__action" aria-label="Action change from Yaw left to Yaw right">
+            <span>Yaw left</span><span aria-hidden="true">→</span><strong>Yaw right</strong>
+          </p>
+        </article>
+
+        <article class="swerve-compare__case" aria-labelledby="library-globe-title" data-fps="24" data-frames="56" data-press-frame="24">
+          <h3 id="library-globe-title">Library globe</h3>
+          <div class="swerve-compare__media">
+            <video controls muted loop playsinline preload="none" width="832" height="960"
+                   aria-label="Library globe. Wait on top, Swerve (Ours) below."
+                   poster="./assets/library-globe.jpg">
+              <source src="./assets/library-globe.mp4" type="video/mp4">
+            </video>
+            <span class="swerve-compare__method swerve-compare__method--wait" aria-hidden="true">Wait</span>
+            <span class="swerve-compare__method swerve-compare__method--swerve" aria-hidden="true">Swerve (Ours)</span>
+          </div>
+          <div class="swerve-compare__transport" hidden>
+            <button type="button" class="swerve-compare__play" aria-label="Play Library globe"><span class="swerve-compare__play-icon" aria-hidden="true"></span></button>
+            <div class="swerve-compare__timeline">
+              <div class="swerve-compare__rail">
+                <span class="swerve-compare__track" aria-hidden="true"></span>
+                <button type="button" class="swerve-compare__press" aria-label="Jump to key press in Library globe">Key press</button>
+              </div>
+              <input type="range" min="0" max="55" value="0" step="1" aria-label="Video frame for Library globe">
+            </div>
+            <span class="swerve-compare__clock" aria-hidden="true">−1.00 s</span>
+          </div>
+          <p class="swerve-compare__error" role="status" hidden><a href="./assets/library-globe.mp4">Open the comparison video</a></p>
+          <p class="swerve-compare__action" aria-label="Action change from Pitch down to Pitch up">
+            <span>Pitch down</span><span aria-hidden="true">→</span><strong>Pitch up</strong>
+          </p>
+        </article>
+
+        <article class="swerve-compare__case" aria-labelledby="arctic-field-lab-title" data-fps="24" data-frames="56" data-press-frame="24">
+          <h3 id="arctic-field-lab-title">Arctic field laboratory</h3>
+          <div class="swerve-compare__media">
+            <video controls muted loop playsinline preload="none" width="832" height="960"
+                   aria-label="Arctic field laboratory. Wait on top, Swerve (Ours) below."
+                   poster="./assets/arctic-field-lab.jpg">
+              <source src="./assets/arctic-field-lab.mp4" type="video/mp4">
+            </video>
+            <span class="swerve-compare__method swerve-compare__method--wait" aria-hidden="true">Wait</span>
+            <span class="swerve-compare__method swerve-compare__method--swerve" aria-hidden="true">Swerve (Ours)</span>
+          </div>
+          <div class="swerve-compare__transport" hidden>
+            <button type="button" class="swerve-compare__play" aria-label="Play Arctic field laboratory"><span class="swerve-compare__play-icon" aria-hidden="true"></span></button>
+            <div class="swerve-compare__timeline">
+              <div class="swerve-compare__rail">
+                <span class="swerve-compare__track" aria-hidden="true"></span>
+                <button type="button" class="swerve-compare__press" aria-label="Jump to key press in Arctic field laboratory">Key press</button>
+              </div>
+              <input type="range" min="0" max="55" value="0" step="1" aria-label="Video frame for Arctic field laboratory">
+            </div>
+            <span class="swerve-compare__clock" aria-hidden="true">−1.00 s</span>
+          </div>
+          <p class="swerve-compare__error" role="status" hidden><a href="./assets/arctic-field-lab.mp4">Open the comparison video</a></p>
+          <p class="swerve-compare__action" aria-label="Action change from Backward to Yaw left">
+            <span>Backward</span><span aria-hidden="true">→</span><strong>Yaw left</strong>
+          </p>
+        </article>
+        </div>
+
+      </section>
+
+      <div class="swerve-demos">
+        <section class="swerve-demos__section" aria-labelledby="swerve-short-press-title">
+          <h2 id="swerve-short-press-title">Short Press</h2>
+          <div class="swerve-demos__examples">
+            <article class="swerve-demos__example" aria-labelledby="short-press-02-title">
+              <h3 id="short-press-02-title">Castle bridge &amp; old town</h3>
+              <div class="swerve-demos__methods" aria-hidden="true">
+                <span>Swap</span><strong>Swerve (Ours)</strong>
+              </div>
+              <video controls muted loop playsinline preload="none" width="1672" height="968"
+                     aria-label="Castle bridge &amp; old town. Swap on the left, Swerve (Ours) on the right."
+                     poster="./assets/short-press-02.jpg">
+                <source src="./assets/short-press-02.mp4" type="video/mp4">
+                <a href="./assets/short-press-02.mp4">Open comparison video</a>
+              </video>
+              <div class="swerve-demos__trajectory">
+                <ol class="swerve-demos__actions" role="list" aria-label="Requested action order">
+                  <li><span class="swerve-demos__action" data-action="s">Backward</span></li>
+                  <li><span class="swerve-demos__action" data-action="j">Yaw left</span></li>
+                  <li><span class="swerve-demos__action" data-action="s">Backward</span></li>
+                </ol>
+              </div>
+            </article>
+            <article class="swerve-demos__example" aria-labelledby="short-press-03-title">
+              <h3 id="short-press-03-title">City sidewalk &amp; garden fountain</h3>
+              <div class="swerve-demos__methods" aria-hidden="true">
+                <span>Swap</span><strong>Swerve (Ours)</strong>
+              </div>
+              <video controls muted loop playsinline preload="none" width="1672" height="968"
+                     aria-label="City sidewalk &amp; garden fountain. Swap on the left, Swerve (Ours) on the right."
+                     poster="./assets/short-press-03.jpg">
+                <source src="./assets/short-press-03.mp4" type="video/mp4">
+                <a href="./assets/short-press-03.mp4">Open comparison video</a>
+              </video>
+              <div class="swerve-demos__trajectory">
+                <ol class="swerve-demos__actions" role="list" aria-label="Requested action order">
+                  <li><span class="swerve-demos__action" data-action="s">Backward</span></li>
+                  <li><span class="swerve-demos__action" data-action="j">Yaw left</span></li>
+                  <li><span class="swerve-demos__action" data-action="s">Backward</span></li>
+                </ol>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="swerve-demos__section" aria-labelledby="swerve-continuous-title">
+          <h2 id="swerve-continuous-title">Continuous Interaction</h2>
+          <div class="swerve-demos__examples">
+            <article class="swerve-demos__example" aria-labelledby="continuous-01-title">
+              <h3 id="continuous-01-title">Guitarist &amp; woodland elephant</h3>
+              <div class="swerve-demos__methods" aria-hidden="true">
+                <span>Swap</span><strong>Swerve (Ours)</strong>
+              </div>
+              <video controls muted loop playsinline preload="none" width="1672" height="968"
+                     aria-label="Guitarist &amp; woodland elephant. Swap on the left, Swerve (Ours) on the right."
+                     poster="./assets/continuous-01.jpg">
+                <source src="./assets/continuous-01.mp4" type="video/mp4">
+                <a href="./assets/continuous-01.mp4">Open comparison video</a>
+              </video>
+              <div class="swerve-demos__trajectory">
+                <ol class="swerve-demos__actions" role="list" aria-label="Requested action order">
+                  <li><span class="swerve-demos__action" data-action="w">Forward</span></li>
+                  <li><span class="swerve-demos__action" data-action="a">Move left</span></li>
+                  <li><span class="swerve-demos__action" data-action="l">Yaw right</span></li>
+                  <li><span class="swerve-demos__action" data-action="d">Move right</span></li>
+                  <li><span class="swerve-demos__action" data-action="j">Yaw left</span></li>
+                  <li><span class="swerve-demos__action" data-action="s">Backward</span></li>
+                </ol>
+              </div>
+            </article>
+            <article class="swerve-demos__example" aria-labelledby="continuous-03-title">
+              <h3 id="continuous-03-title">Cliffside waterfall &amp; sunset falls</h3>
+              <div class="swerve-demos__methods" aria-hidden="true">
+                <span>Swap</span><strong>Swerve (Ours)</strong>
+              </div>
+              <video controls muted loop playsinline preload="none" width="1672" height="968"
+                     aria-label="Cliffside waterfall &amp; sunset falls. Swap on the left, Swerve (Ours) on the right."
+                     poster="./assets/continuous-03.jpg">
+                <source src="./assets/continuous-03.mp4" type="video/mp4">
+                <a href="./assets/continuous-03.mp4">Open comparison video</a>
+              </video>
+              <div class="swerve-demos__trajectory">
+                <ol class="swerve-demos__actions" role="list" aria-label="Requested action order">
+                  <li><span class="swerve-demos__action" data-action="w">Forward</span></li>
+                  <li><span class="swerve-demos__action" data-action="i">Look up</span></li>
+                  <li><span class="swerve-demos__action" data-action="k">Look down</span></li>
+                  <li><span class="swerve-demos__action" data-action="j">Yaw left</span></li>
+                  <li><span class="swerve-demos__action" data-action="l">Yaw right</span></li>
+                  <li><span class="swerve-demos__action" data-action="s">Backward</span></li>
+                </ol>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <section id="results" class="swerve-results" aria-labelledby="swerve-results-title">
+      <div class="swerve-results__inner">
+        <h2 id="swerve-results-title">Results</h2>
+        <div class="swerve-results__metrics">
+          <section class="swerve-results__metric" aria-labelledby="swerve-latency-title">
+            <h3 id="swerve-latency-title">First-response latency <span>↓</span></h3>
+            <div class="swerve-results__model">
+              <div class="swerve-results__model-head">
+                <h4>minWM</h4>
+                <div class="swerve-results__speedup">
+                  <strong aria-label="Swerve 2.61 times faster than Wait">2.61×</strong>
+                </div>
+              </div>
+              <dl class="swerve-results__latency-bars" aria-label="minWM first-response latency">
+                <div class="swerve-results__latency-row" data-series="wait">
+                  <dt><span class="swerve-results__method">Wait</span></dt>
+                  <dd class="swerve-results__bar" style="--bar-width:83.01600%" aria-hidden="true"></dd>
+                  <dd class="swerve-results__seconds">4.15 s</dd>
+                </div>
+                <div class="swerve-results__latency-row" data-series="swap">
+                  <dt><span class="swerve-results__method">Swap</span></dt>
+                  <dd class="swerve-results__bar" style="--bar-width:82.71600%" aria-hidden="true"></dd>
+                  <dd class="swerve-results__seconds">4.14 s</dd>
+                </div>
+                <div class="swerve-results__latency-row" data-series="splice">
+                  <dt><span class="swerve-results__method" title="Local reproduction trained with the official ActionSplice procedure">ActionSplice</span></dt>
+                  <dd class="swerve-results__bar" style="--bar-width:46.18200%" aria-hidden="true"></dd>
+                  <dd class="swerve-results__seconds">2.31 s</dd>
+                </div>
+                <div class="swerve-results__latency-row" data-series="swerve">
+                  <dt><span class="swerve-results__method">Swerve</span></dt>
+                  <dd class="swerve-results__bar" style="--bar-width:31.79800%" aria-hidden="true"></dd>
+                  <dd class="swerve-results__seconds">1.59 s</dd>
+                </div>
+              </dl>
+              <div class="swerve-results__scale" aria-hidden="true">
+                <div><span>0</span><span>2.5</span><span>5 s</span></div>
+              </div>
+            </div>
+            <div class="swerve-results__model">
+              <div class="swerve-results__model-head">
+                <h4>HY-WorldPlay</h4>
+                <div class="swerve-results__speedup">
+                  <strong aria-label="Swerve 1.87 times faster than Wait">1.87×</strong>
+                </div>
+              </div>
+              <dl class="swerve-results__latency-bars" aria-label="HY-WorldPlay first-response latency">
+                <div class="swerve-results__latency-row" data-series="wait">
+                  <dt><span class="swerve-results__method">Wait</span></dt>
+                  <dd class="swerve-results__bar" style="--bar-width:89.75550%" aria-hidden="true"></dd>
+                  <dd class="swerve-results__seconds">17.95 s</dd>
+                </div>
+                <div class="swerve-results__latency-row" data-series="swap">
+                  <dt><span class="swerve-results__method">Swap</span></dt>
+                  <dd class="swerve-results__bar" style="--bar-width:97.56050%" aria-hidden="true"></dd>
+                  <dd class="swerve-results__seconds">19.51 s</dd>
+                </div>
+                <div class="swerve-results__latency-row" data-series="splice">
+                  <dt><span class="swerve-results__method" title="Local reproduction trained with the official ActionSplice procedure">ActionSplice</span></dt>
+                  <dd class="swerve-results__bar" style="--bar-width:59.24750%" aria-hidden="true"></dd>
+                  <dd class="swerve-results__seconds">11.85 s</dd>
+                </div>
+                <div class="swerve-results__latency-row" data-series="swerve">
+                  <dt><span class="swerve-results__method">Swerve</span></dt>
+                  <dd class="swerve-results__bar" style="--bar-width:48.02900%" aria-hidden="true"></dd>
+                  <dd class="swerve-results__seconds">9.61 s</dd>
+                </div>
+              </dl>
+              <div class="swerve-results__scale" aria-hidden="true">
+                <div><span>0</span><span>10</span><span>20 s</span></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="swerve-results__metric swerve-results__metric--fidelity" aria-labelledby="swerve-fidelity-title">
+            <h3 id="swerve-fidelity-title">Response fidelity <span>LPIPS ↓</span></h3>
+            <div class="swerve-results__model">
+              <h4>minWM</h4>
+              <dl class="swerve-results__fidelity-swerve">
+                <div data-series="swerve">
+                  <dt><span class="swerve-results__method">Swerve</span></dt>
+                  <dd>0.0404</dd>
+                </div>
+              </dl>
+              <p class="swerve-results__reduction">
+                <strong>57.3% lower</strong>
+                <span>than the strongest baseline</span>
+              </p>
+              <dl class="swerve-results__fidelity-baselines" aria-label="minWM LPIPS">
+                <div data-series="wait">
+                  <dt><span class="swerve-results__method">Wait</span></dt>
+                  <dd>0.1292</dd>
+                </div>
+                <div data-series="swap">
+                  <dt><span class="swerve-results__method">Swap</span></dt>
+                  <dd>0.1290</dd>
+                </div>
+                <div data-series="splice">
+                  <dt><span class="swerve-results__method" title="Local reproduction trained with the official ActionSplice procedure">ActionSplice</span></dt>
+                  <dd>0.0946</dd>
+                </div>
+              </dl>
+            </div>
+            <div class="swerve-results__model">
+              <h4>HY-WorldPlay</h4>
+              <dl class="swerve-results__fidelity-swerve">
+                <div data-series="swerve">
+                  <dt><span class="swerve-results__method">Swerve</span></dt>
+                  <dd>0.0248</dd>
+                </div>
+              </dl>
+              <p class="swerve-results__reduction">
+                <strong>76.4% lower</strong>
+                <span>than the strongest baseline</span>
+              </p>
+              <dl class="swerve-results__fidelity-baselines" aria-label="HY-WorldPlay LPIPS">
+                <div data-series="wait">
+                  <dt><span class="swerve-results__method">Wait</span></dt>
+                  <dd>0.3395</dd>
+                </div>
+                <div data-series="swap">
+                  <dt><span class="swerve-results__method">Swap</span></dt>
+                  <dd>0.3367</dd>
+                </div>
+                <div data-series="splice">
+                  <dt><span class="swerve-results__method" title="Local reproduction trained with the official ActionSplice procedure">ActionSplice</span></dt>
+                  <dd>0.1053</dd>
+                </div>
+              </dl>
+            </div>
+          </section>
+        </div>
+
+        <div class="swerve-results__short-press">
+          <h3>Short presses detected <span>HY-WorldPlay</span></h3>
+          <dl>
+            <div data-series="swerve">
+              <dt><span class="swerve-results__method">Swerve</span></dt><dd>54/54</dd>
+            </div>
+            <div data-series="splice">
+              <dt><span class="swerve-results__method" title="Local reproduction trained with the official ActionSplice procedure">ActionSplice</span></dt><dd>9/54</dd>
+            </div>
+            <div data-series="swap">
+              <dt><span class="swerve-results__method">Swap</span></dt><dd>2/54</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section id="citation" class="swerve-citation" aria-labelledby="swerve-citation-title" data-ready="false">
+      <h2 id="swerve-citation-title">Cite Us</h2>
+
+      <div class="swerve-citation__card">
+        <div class="swerve-citation__toolbar">
+          <span>BibTeX</span>
+          <button type="button" class="swerve-citation__copy" disabled>Copy BibTeX</button>
+        </div>
+        <!-- Set data-ready="true" after replacing this template with the published citation. -->
+        <pre><code>@article{citation_key,
+  title         = {},
+  author        = {},
+  journal       = {},
+  year          = {},
+  eprint        = {},
+  archivePrefix = {},
+  primaryClass  = {}
+}</code></pre>
+        <span class="swerve-citation__status" role="status"></span>
+      </div>
+    </section>
+  </main>
 </body>
 </html>
