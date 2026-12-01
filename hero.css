@@ -177,6 +177,25 @@
   font: italic 700 clamp(1.06rem, 2vw, 1.63rem) / 1.2 var(--display-face);
 }
 
+.swerve-byline__authors a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: #fff8ec66;
+  text-decoration-thickness: .06em;
+  text-underline-offset: .16em;
+}
+
+.swerve-byline__authors a:hover,
+.swerve-byline__authors a:focus-visible {
+  color: #ffd4a2;
+  text-decoration-color: currentColor;
+}
+
+.swerve-byline__authors a:focus-visible {
+  outline: 2px solid #fff8ec;
+  outline-offset: 3px;
+}
+
 .swerve-byline .swerve-byline__affiliations {
   gap: .34rem clamp(.9rem, 2.2vw, 1.9rem);
   margin-block-start: clamp(.56rem, 1.15vw, .98rem);
@@ -202,6 +221,47 @@
   margin: clamp(.38rem, .7vw, .59rem) 0 0;
   color: var(--corresponding);
   font: italic 700 clamp(.68rem, .85vw, .78rem) / 1.35 var(--display-face);
+}
+
+
+.swerve-hero__links {
+  display: flex;
+  justify-content: center;
+  gap: clamp(.5rem, 1vw, .72rem);
+  margin-block-start: clamp(.6rem, 1.45vw, 1.15rem);
+}
+
+.swerve-hero__link {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  min-block-size: 44px;
+  min-inline-size: 6.1rem;
+  padding: .5rem .85rem;
+  border: 1px solid #fff4dd50;
+  border-radius: 999px;
+  background: #242925e8;
+  color: #fff8ec;
+  font: italic 700 clamp(.96rem, 1.25vw, 1.1rem) / 1 var(--display-face);
+  text-decoration: none;
+}
+
+.swerve-hero__link svg {
+  inline-size: 1em;
+  block-size: 1em;
+}
+
+a.swerve-hero__link:hover,
+a.swerve-hero__link:focus-visible {
+  border-color: #e2be98;
+  background: #443629;
+}
+
+a.swerve-hero__link:focus-visible {
+  outline: 2px solid #fff8ec;
+  outline-offset: 3px;
 }
 
 @media (max-width: 540px) {

@@ -53,7 +53,7 @@
 
 @media (max-width: 640px) {
   .swerve-hero {
-    min-block-size: clamp(20.5rem, 88vw, 24rem);
+    min-block-size: clamp(23.9rem, 98vw, 27.4rem);
     padding-block-start: 3.5rem;
   }
 }
@@ -67,7 +67,7 @@
 }
 
 @media (max-width: 360px) {
-  .swerve-hero { min-block-size: 23rem; }
+  .swerve-hero { min-block-size: 26.4rem; }
 }
 
 @media (prefers-reduced-motion: no-preference) {

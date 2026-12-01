@@ -79,12 +79,21 @@
   text-align: center;
 }
 
+.swerve-demos__section:last-child .swerve-demos__examples {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 446px), 1fr));
+}
+
 .swerve-demos__section:last-child .swerve-demos__actions {
-  font-size: clamp(16px, 1.4vw, 18px);
+  column-gap: 3px;
+  font-size: clamp(15px, 1.45vw, 18px);
+}
+
+.swerve-demos__section:last-child .swerve-demos__actions li {
+  gap: 3px;
 }
 
 .swerve-demos__section:last-child .swerve-demos__action {
-  padding-inline: .38em;
+  padding-inline: .3em;
 }
 
 .swerve-demos__actions {

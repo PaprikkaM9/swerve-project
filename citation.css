@@ -66,7 +66,8 @@
 .swerve-citation pre {
   margin: 0;
   padding: clamp(.9rem, 2.25vw, 1.45rem) clamp(.75rem, 2.7vw, 1.6rem);
-  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
   font: 400 clamp(.81rem, 1.45vw, .98rem) / 1.55 ui-monospace, Menlo, Consolas, "Liberation Mono", monospace;
 }
 
